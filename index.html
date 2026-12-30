@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PZ Gun Editor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="file-input-wrapper">
+            <button class="btn">📁 Загрузить .txt</button>
+            <input type="file" id="fileInput" accept=".txt">
+        </div>
+        <button class="btn" id="pasteBtn">📋 Вставить</button>
+        <button class="btn primary" id="downloadBtn" disabled>💾 Скачать</button>
+        <button class="btn" id="saveAsBtn" disabled>💾 Сохранить как</button>
+        <button class="btn" id="diffBtn" disabled>📊 Diff</button>
+        <button class="btn" id="exportCodeBtn" disabled>&lt;/&gt; Код</button>
+        <button class="btn" id="filterBtn">⚙ Фильтры</button>
+        <span class="file-info" id="fileInfo"></span>
+        <span class="stats" id="stats"></span>
+    </div>
+    
+    <div class="filter-panel" id="filterPanel">
+        <div class="filter-tabs" id="filterTabs"></div>
+        <div class="ammo-filters" id="ammoFilters"></div>
+    </div>
+    
+    <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Поиск по названию...">
+    </div>
+    
+    <div class="diff-panel" id="diffPanel"></div>
+    <div class="items-table" id="itemsTable"></div>
+</div>
+
+<div class="modal" id="pasteModal">
+    <div class="modal-content">
+        <h3>Вставить текст</h3>
+        <textarea id="pasteTextarea"></textarea>
+        <div class="modal-actions">
+            <button class="btn" id="pasteCancel">Отмена</button>
+            <button class="btn primary" id="pasteConfirm">Загрузить</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="saveAsModal">
+    <div class="modal-content">
+        <h3>Сохранить как</h3>
+        <input type="text" id="saveAsName" placeholder="Имя файла" style="width:100%; padding:8px; background:#222; border:1px solid #333; color:#ccc; border-radius:3px; margin-bottom:10px;">
+        <div class="modal-actions">
+            <button class="btn" id="saveAsCancel">Отмена</button>
+            <button class="btn primary" id="saveAsConfirm">Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="exportModal">
+    <div class="modal-content" style="max-width: 720px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap;">
+            <h3 id="exportModalTitle" style="margin:0;">Экспорт кода</h3>
+            <label id="exportWrapLabel" style="font-size:11px; color:#ccc; cursor:pointer; display:flex; align-items:center; gap:5px;">
+                <input type="checkbox" id="exportWrapCheck" style="accent-color:#0066cc;">
+                <span id="exportWrapText">Обернуть в module</span>
+            </label>
+        </div>
+        <textarea id="exportTextarea" readonly style="height: 320px;"></textarea>
+        <div class="modal-actions">
+            <button class="btn" id="exportCloseBtn">Закрыть</button>
+            <button class="btn" id="exportDownloadBtn">💾 Скачать .txt</button>
+            <button class="btn primary" id="exportCopyBtn">📋 Скопировать</button>
+        </div>
+    </div>
+</div>
+
+
+<script src="app.js"></script>
+</body>
+</html>
